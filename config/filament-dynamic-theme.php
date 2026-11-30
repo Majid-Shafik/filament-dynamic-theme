@@ -57,6 +57,17 @@ return [
 
     /*
     |--------------------------------------------------------------------------
+    | Authorization
+    |--------------------------------------------------------------------------
+    | Set a permission name (e.g. 'View:ThemeSettingsPage' for Filament Shield)
+    | or leave null to control access via FilamentDynamicThemePlugin::canAccess().
+    */
+    'authorization' => [
+        'permission' => null,
+    ],
+
+    /*
+    |--------------------------------------------------------------------------
     | Optional Features
     |--------------------------------------------------------------------------
     */

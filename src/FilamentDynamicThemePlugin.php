@@ -26,6 +26,8 @@ class FilamentDynamicThemePlugin implements Plugin
 
     protected ?bool $perUserEnabled = null;
 
+    protected ?string $permission = null;
+
     public static function make(): static
     {
         return app(static::class);
@@ -51,10 +53,27 @@ class FilamentDynamicThemePlugin implements Plugin
         return $this;
     }
 
+    public function permission(?string $permission): static
+    {
+        $this->permission = $permission;
+
+        return $this;
+    }
+
+    public function getPermission(): ?string
+    {
+        return $this->permission ?? config('filament-dynamic-theme.authorization.permission');
+    }
+
     public function evaluateCanAccess(): bool
     {
         if ($this->canAccessCallback instanceof Closure) {
             return (bool) ($this->canAccessCallback)();
+        }
+
+        $permission = $this->getPermission();
+        if (is_string($permission) && $permission !== '') {
+            return (bool) (auth()->user()?->can($permission) ?? false);
         }
 
         return auth()->check();

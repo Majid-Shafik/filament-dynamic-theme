@@ -7,7 +7,7 @@ An enterprise-grade **Dynamic Theme & Design System** plugin for **Filament 5** 
 
 Change your entire panel's visual identity, 11-shade OKLCH color palette (`50–950`), surface preset, typography, density (`comfortable` / `compact` / `ultra_compact`), button & sidebar corner radius, and sidebar icon coloring **at runtime from the database** — with **zero `npm run build` required after saving**.
 
-![Filament Dynamic Theme — Warm Sand Light (English)](art/01-en-warm-sand-light.png)
+![Filament Dynamic Theme — Warm Sand Light (English)](https://raw.githubusercontent.com/Majid-Shafik/filament-dynamic-theme/main/art/01-en-warm-sand-light.png)
 
 ---
 
@@ -39,20 +39,20 @@ Change your entire panel's visual identity, 11-shade OKLCH color palette (`50–
 ### English (LTR)
 | Theme Settings (Warm Sand Light) | Data Table (Ocean Breeze Compact) |
 | --- | --- |
-| ![Warm Sand Light](art/01-en-warm-sand-light.png) | ![Ocean Breeze Light](art/02-en-ocean-breeze-table.png) |
+| ![Warm Sand Light](https://raw.githubusercontent.com/Majid-Shafik/filament-dynamic-theme/main/art/01-en-warm-sand-light.png) | ![Ocean Breeze Light](https://raw.githubusercontent.com/Majid-Shafik/filament-dynamic-theme/main/art/02-en-ocean-breeze-table.png) |
 
 | Dark Mode Settings (Crimson Rose) | Dark Mode Ultra Compact (Royal Indigo) |
 | --- | --- |
-| ![Crimson Rose Dark](art/03-en-crimson-rose-dark.png) | ![Royal Indigo Dark](art/04-en-royal-indigo-dark-table.png) |
+| ![Crimson Rose Dark](https://raw.githubusercontent.com/Majid-Shafik/filament-dynamic-theme/main/art/03-en-crimson-rose-dark.png) | ![Royal Indigo Dark](https://raw.githubusercontent.com/Majid-Shafik/filament-dynamic-theme/main/art/04-en-royal-indigo-dark-table.png) |
 
 ### Arabic (RTL)
 | Theme Settings (Emerald Mint Light) | Data Table (Warm Amber Compact) |
 | --- | --- |
-| ![Emerald Mint Light](art/05-ar-emerald-mint-light.png) | ![Warm Amber Light](art/06-ar-warm-amber-table.png) |
+| ![Emerald Mint Light](https://raw.githubusercontent.com/Majid-Shafik/filament-dynamic-theme/main/art/05-ar-emerald-mint-light.png) | ![Warm Amber Light](https://raw.githubusercontent.com/Majid-Shafik/filament-dynamic-theme/main/art/06-ar-warm-amber-table.png) |
 
 | Dark Mode Settings (Imperial Violet) | Data Table (Nordic Teal Comfortable) |
 | --- | --- |
-| ![Imperial Violet Dark](art/07-ar-imperial-violet-dark.png) | ![Nordic Teal Light](art/08-ar-nordic-teal-table.png) |
+| ![Imperial Violet Dark](https://raw.githubusercontent.com/Majid-Shafik/filament-dynamic-theme/main/art/07-ar-imperial-violet-dark.png) | ![Nordic Teal Light](https://raw.githubusercontent.com/Majid-Shafik/filament-dynamic-theme/main/art/08-ar-nordic-teal-table.png) |
 
 ---
 
@@ -113,6 +113,23 @@ public function panel(Panel $panel): Panel
         );
 }
 ```
+
+---
+
+## Authorization & Filament Shield
+
+Control access to `ThemeSettingsPage` using a permission name (e.g. with **Filament Shield** / **Spatie Permission**) or a custom closure:
+
+```php
+FilamentDynamicThemePlugin::make()
+    // Option A: Permission string (works seamlessly with Filament Shield)
+    ->permission('View:ThemeSettingsPage')
+
+    // Option B: Custom closure
+    ->canAccess(fn (): bool => auth()->user()?->hasRole('super_admin') ?? false)
+```
+
+You can also set `authorization.permission` in `config/filament-dynamic-theme.php`. All mutating actions (`save`, `restoreDefaults`, `exportJson`) enforce `abort_unless(static::canAccess(), 403)`.
 
 ---
 

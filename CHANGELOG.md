@@ -2,6 +2,15 @@
 
 All notable changes to `filament-dynamic-theme` will be documented in this file.
 
+## 1.1.0 - 2026-11-30
+
+### Added
+- Configurable permission-based access control (`->permission('...')` and `authorization.permission` config) for seamless **Filament Shield** & Spatie Permission integration.
+- Grouped English/Latin and Arabic font families (22 fonts total) in the font selector.
+- Configurable global vs. per-user theme scope (`->perUser(true)` / `per_user` config) with `user_id` column support.
+- Full `options` localization in English and Arabic.
+- Absolute GitHub raw image URLs in `README.md` for clean rendering on `filamentphp.com/plugins`.
+
 ## 1.0.0 - 2026-11-30
 
 ### Added
