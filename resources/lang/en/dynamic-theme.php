@@ -1,0 +1,62 @@
+<?php
+
+return [
+    'navigation' => [
+        'label' => 'Theme Settings',
+        'title' => 'Appearance & Dynamic Color System',
+        'group' => 'Appearance',
+    ],
+    'actions' => [
+        'save' => 'Save Theme Settings',
+        'restore' => 'Restore Defaults',
+        'restore_heading' => 'Restore Default Theme',
+        'restore_description' => 'Primary color, preset, font, density, radius, and icon settings will be reset to system defaults.',
+        'restore_confirm' => 'Yes, restore defaults',
+        'export_json' => 'Export JSON',
+    ],
+    'sections' => [
+        'colors' => 'Primary Color System',
+        'colors_description' => 'Pick a curated preset and primary color or enter a HEX code manually to generate all 11 OKLCH shades (50-950) at runtime without rebuilding CSS.',
+        'preview' => 'Live Preview Before Saving',
+        'preview_description' => 'Shades (50-950) and UI elements update live before saving.',
+        'layout' => 'Mode, Typography & Density',
+        'layout_description' => 'Customize default theme mode, font family, density, button/sidebar radius, and sidebar icon coloring.',
+    ],
+    'fields' => [
+        'theme_preset' => 'Theme Preset (Surfaces & Borders)',
+        'compact_mode' => 'Compact Mode',
+        'compact_mode_help' => 'Tightens table row height, inputs, and buttons across the panel.',
+        'primary_color' => 'Primary Color Picker',
+        'primary_color_hex' => 'Color Code (HEX)',
+        'preset_color' => 'Quick Brand Colors',
+        'preset_color_placeholder' => 'Pick a preset color or customize above',
+        'gray_palette' => 'Neutral Gray Palette',
+        'default_theme_mode' => 'Default Theme Mode',
+        'font_family' => 'Font Family',
+        'density' => 'Interface Density',
+        'button_radius' => 'Button Corner Radius',
+        'sidebar_icon_coloring' => 'Colorize Sidebar Icons',
+        'sidebar_icon_coloring_help' => 'Replace default gray sidebar icons with the theme color or a custom color.',
+        'sidebar_icon_color_mode' => 'Icon Color Source',
+        'sidebar_icon_color' => 'Custom Icon Color',
+        'sidebar_item_rounded' => 'Rounded Sidebar Highlight',
+        'sidebar_item_rounded_help' => 'Enable rounded corners on active and hovered sidebar navigation items.',
+        'sidebar_item_radius' => 'Sidebar Highlight Radius',
+    ],
+    'preview' => [
+        'heading' => 'Live Palette Preview (:color)',
+        'meta' => 'Font: :font · Density: :density · Mode: :mode',
+        'badge' => 'Primary Status Badge',
+        'primary_btn' => 'Primary Button',
+        'secondary_btn' => 'Secondary / Active',
+        'focus_input' => 'Focused Input Ring',
+        'link' => 'Interactive Link',
+    ],
+    'notifications' => [
+        'saved' => 'Theme settings saved and applied across the panel.',
+        'restored' => 'Default theme settings restored.',
+    ],
+    'validation' => [
+        'invalid_hex' => 'Please enter a valid HEX color code in #RRGGBB format.',
+    ],
+];

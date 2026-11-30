@@ -1,0 +1,475 @@
+/* ==========================================================================
+   WFMS Design System Tokens
+   Calibrated from Filament's official Soft / Sharp / Noir themes with 12
+   curated color presets (Light + Dark). Consumes runtime --primary-50..950.
+   ========================================================================== */
+
+:root {
+    /* Elevation & Radii (Soft Warm Sand Default) */
+    --wfms-radius-sm: 0.65rem;
+    --wfms-radius-md: 0.85rem;
+    --wfms-radius-lg: 1rem;
+    --wfms-radius-xl: 1.25rem;
+    --wfms-radius-pill: 9999px;
+    --wfms-btn-radius: 9999px;
+    --wfms-nav-radius: 9999px;
+
+    --wfms-shadow-card: 0 0 0 1px rgb(34 24 15 / 0.05), 0 1px 2px -1px rgb(60 45 32 / 0.09), 0 4px 12px -4px rgb(60 45 32 / 0.11);
+    --wfms-shadow-elevated: 0 0 0 1px rgb(34 24 15 / 0.06), 0 4px 10px -2px rgb(60 45 32 / 0.1), 0 12px 28px -6px rgb(60 45 32 / 0.12);
+    --wfms-shadow-topbar: 0 1px 0 0 rgb(115 97 72 / 0.09);
+
+    /* Warm Sand (Default Light Surfaces) */
+    --wfms-canvas: oklch(0.982 0.01 81.8);
+    --wfms-surface: #ffffff;
+    --wfms-surface-subtle: oklch(0.95 0.016 82.8);
+    --wfms-input-bg: oklch(0.95 0.016 82.8);
+    --wfms-sidebar-bg: oklch(0.974 0.011 81.8);
+    --wfms-topbar-bg: oklch(0.982 0.01 81.8 / 0.9);
+    --wfms-tabs-track: #ffffff;
+    --wfms-border: oklch(0.91 0.02 77.3);
+    --wfms-border-strong: oklch(0.84 0.024 76);
+
+    /* Dynamic Primary Tints */
+    --wfms-primary-soft: color-mix(in oklch, var(--primary-500) 7.5%, transparent);
+    --wfms-primary-soft-hover: color-mix(in oklch, var(--primary-500) 11%, transparent);
+    --wfms-primary-ring: color-mix(in oklch, var(--primary-500) 20%, transparent);
+    --wfms-primary-border: color-mix(in oklch, var(--primary-500) 18%, transparent);
+    --wfms-row-stripe: color-mix(in oklch, var(--primary-500) 4.5%, transparent);
+    --wfms-icon-color: var(--primary-600);
+
+    /* Comfortable Density (default) */
+    --wfms-card-pad: 1.15rem;
+    --wfms-section-pad: 1.35rem;
+    --wfms-cell-py: 1rem;
+    --wfms-cell-px: 0.875rem;
+    --wfms-toolbar-py: 0.75rem;
+    --wfms-toolbar-px: 1.25rem;
+    --wfms-nav-py: 0.5rem;
+    --wfms-btn-py: 0.5rem;
+    --wfms-btn-px: 1rem;
+    --wfms-input-py: 0.45rem;
+    --wfms-select-min-h: 2.25rem;
+    --wfms-main-px: 2rem;
+    --wfms-page-gap: 1.5rem;
+    --wfms-field-gap: 0.5rem;
+    --wfms-toggle-gap: 0.75rem;
+    --wfms-wizard-step-py: 1rem;
+    --wfms-wizard-step-px: 1.5rem;
+    --wfms-wizard-pad: 1.5rem;
+}
+
+/* Warm Sand Dark Mode */
+:root.dark {
+    --wfms-canvas: rgb(25 21 18);
+    --wfms-surface: oklch(0.216 0.012 67.3);
+    --wfms-surface-subtle: oklch(0.248 0.013 67.3);
+    --wfms-input-bg: oklch(0.255 0.013 67.3);
+    --wfms-sidebar-bg: rgb(29 25 21);
+    --wfms-topbar-bg: rgb(25 21 18 / 0.88);
+    --wfms-tabs-track: oklch(0.216 0.012 67.3);
+    --wfms-border: rgb(255 248 235 / 0.1);
+    --wfms-border-strong: rgb(255 248 235 / 0.18);
+
+    --wfms-shadow-card: 0 0 0 1px rgb(255 248 235 / 0.09), 0 4px 12px -4px rgb(0 0 0 / 0.45);
+    --wfms-shadow-elevated: 0 0 0 1px rgb(255 248 235 / 0.11), 0 18px 36px -8px rgb(0 0 0 / 0.58);
+    --wfms-shadow-topbar: 0 1px 0 0 rgb(255 248 235 / 0.09);
+
+    --wfms-primary-soft: color-mix(in oklch, var(--primary-400) 14%, transparent);
+    --wfms-primary-soft-hover: color-mix(in oklch, var(--primary-400) 21%, transparent);
+    --wfms-primary-ring: color-mix(in oklch, var(--primary-400) 28%, transparent);
+    --wfms-primary-border: color-mix(in oklch, var(--primary-400) 36%, transparent);
+}
+
+/* Preset: Ocean Breeze (Sky Blue) */
+:root[data-wfms-preset='ocean_breeze'] {
+    --wfms-canvas: #f3f8fc;
+    --wfms-surface-subtle: #eaf2f9;
+    --wfms-input-bg: #eef5fb;
+    --wfms-sidebar-bg: #f6fafe;
+    --wfms-topbar-bg: rgb(243 248 252 / 0.9);
+    --wfms-border: #dce8f3;
+    --wfms-border-strong: #c5d9ec;
+}
+
+:root.dark[data-wfms-preset='ocean_breeze'] {
+    --wfms-canvas: #0a121c;
+    --wfms-surface: #101b29;
+    --wfms-surface-subtle: #162436;
+    --wfms-input-bg: #162436;
+    --wfms-sidebar-bg: #0d1623;
+    --wfms-topbar-bg: rgb(10 18 28 / 0.88);
+    --wfms-tabs-track: #101b29;
+    --wfms-border: rgb(148 197 248 / 0.13);
+}
+
+/* Preset: Royal Indigo */
+:root[data-wfms-preset='royal_indigo'] {
+    --wfms-canvas: #f5f6fc;
+    --wfms-surface-subtle: #eceef9;
+    --wfms-input-bg: #eff1fa;
+    --wfms-sidebar-bg: #f8f9fd;
+    --wfms-topbar-bg: rgb(245 246 252 / 0.9);
+    --wfms-border: #e1e4f3;
+    --wfms-border-strong: #cbd0ea;
+}
+
+:root.dark[data-wfms-preset='royal_indigo'] {
+    --wfms-canvas: #0d0f1a;
+    --wfms-surface: #141728;
+    --wfms-surface-subtle: #1b1f35;
+    --wfms-input-bg: #1b1f35;
+    --wfms-sidebar-bg: #101322;
+    --wfms-topbar-bg: rgb(13 15 26 / 0.88);
+    --wfms-tabs-track: #141728;
+    --wfms-border: rgb(165 180 252 / 0.13);
+}
+
+/* Preset: Imperial Violet */
+:root[data-wfms-preset='imperial_violet'] {
+    --wfms-canvas: #f8f5fc;
+    --wfms-surface-subtle: #f1ebf9;
+    --wfms-input-bg: #f3effa;
+    --wfms-sidebar-bg: #faf8fd;
+    --wfms-topbar-bg: rgb(248 245 252 / 0.9);
+    --wfms-border: #e7dff3;
+    --wfms-border-strong: #d5c6ea;
+}
+
+:root.dark[data-wfms-preset='imperial_violet'] {
+    --wfms-canvas: #120d1b;
+    --wfms-surface: #1a1326;
+    --wfms-surface-subtle: #231a33;
+    --wfms-input-bg: #231a33;
+    --wfms-sidebar-bg: #151020;
+    --wfms-topbar-bg: rgb(18 13 27 / 0.88);
+    --wfms-tabs-track: #1a1326;
+    --wfms-border: rgb(196 181 253 / 0.13);
+}
+
+/* Preset: Emerald Mint */
+:root[data-wfms-preset='emerald_mint'] {
+    --wfms-canvas: #f2faf7;
+    --wfms-surface-subtle: #e6f4ee;
+    --wfms-input-bg: #ebf6f1;
+    --wfms-sidebar-bg: #f6fcf9;
+    --wfms-topbar-bg: rgb(242 250 247 / 0.9);
+    --wfms-border: #d6ebe2;
+    --wfms-border-strong: #b9ddd0;
+}
+
+:root.dark[data-wfms-preset='emerald_mint'] {
+    --wfms-canvas: #0b1612;
+    --wfms-surface: #11201b;
+    --wfms-surface-subtle: #172b24;
+    --wfms-input-bg: #172b24;
+    --wfms-sidebar-bg: #0e1b16;
+    --wfms-topbar-bg: rgb(11 22 18 / 0.88);
+    --wfms-tabs-track: #11201b;
+    --wfms-border: rgb(110 231 183 / 0.13);
+}
+
+/* Preset: Warm Amber */
+:root[data-wfms-preset='warm_amber'] {
+    --wfms-canvas: #fdf9f1;
+    --wfms-surface-subtle: #f7efe0;
+    --wfms-input-bg: #f8f1e4;
+    --wfms-sidebar-bg: #fbf6eb;
+    --wfms-topbar-bg: rgb(253 249 241 / 0.9);
+    --wfms-border: #ede0c9;
+    --wfms-border-strong: #dec9a5;
+}
+
+:root.dark[data-wfms-preset='warm_amber'] {
+    --wfms-canvas: #16120b;
+    --wfms-surface: #201a10;
+    --wfms-surface-subtle: #292215;
+    --wfms-input-bg: #292215;
+    --wfms-sidebar-bg: #1a150d;
+    --wfms-topbar-bg: rgb(22 18 11 / 0.88);
+    --wfms-tabs-track: #201a10;
+    --wfms-border: rgb(252 211 77 / 0.13);
+}
+
+/* Preset: Crimson Rose */
+:root[data-wfms-preset='crimson_rose'] {
+    --wfms-canvas: #fcf5f6;
+    --wfms-surface-subtle: #f7eaec;
+    --wfms-input-bg: #f9eef0;
+    --wfms-sidebar-bg: #fdf8f9;
+    --wfms-topbar-bg: rgb(252 245 246 / 0.9);
+    --wfms-border: #eedce0;
+    --wfms-border-strong: #dfc1c8;
+}
+
+:root.dark[data-wfms-preset='crimson_rose'] {
+    --wfms-canvas: #180d10;
+    --wfms-surface: #231418;
+    --wfms-surface-subtle: #2d1a20;
+    --wfms-input-bg: #2d1a20;
+    --wfms-sidebar-bg: #1c1013;
+    --wfms-topbar-bg: rgb(24 13 16 / 0.88);
+    --wfms-tabs-track: #231418;
+    --wfms-border: rgb(253 164 175 / 0.13);
+}
+
+/* Preset: Nordic Teal */
+:root[data-wfms-preset='nordic_teal'] {
+    --wfms-canvas: #f3f7f8;
+    --wfms-surface-subtle: #e7f0f1;
+    --wfms-input-bg: #ecf3f4;
+    --wfms-sidebar-bg: #f7fafb;
+    --wfms-topbar-bg: rgb(243 247 248 / 0.9);
+    --wfms-border: #d9e6e8;
+    --wfms-border-strong: #bfd5d9;
+}
+
+:root.dark[data-wfms-preset='nordic_teal'] {
+    --wfms-canvas: #0b1517;
+    --wfms-surface: #111f22;
+    --wfms-surface-subtle: #182a2e;
+    --wfms-input-bg: #182a2e;
+    --wfms-sidebar-bg: #0e191c;
+    --wfms-topbar-bg: rgb(11 21 23 / 0.88);
+    --wfms-tabs-track: #111f22;
+    --wfms-border: rgb(94 234 212 / 0.13);
+}
+
+/* Preset: Bronze Espresso */
+:root[data-wfms-preset='bronze_espresso'] {
+    --wfms-canvas: #f9f4ec;
+    --wfms-surface-subtle: #f1e8da;
+    --wfms-input-bg: #f3ebdf;
+    --wfms-sidebar-bg: #f6efe4;
+    --wfms-topbar-bg: rgb(249 244 236 / 0.9);
+    --wfms-border: #e5d8c5;
+    --wfms-border-strong: #d2bfa4;
+}
+
+:root.dark[data-wfms-preset='bronze_espresso'] {
+    --wfms-canvas: #15100b;
+    --wfms-surface: #1f1811;
+    --wfms-surface-subtle: #282017;
+    --wfms-input-bg: #282017;
+    --wfms-sidebar-bg: #19130d;
+    --wfms-topbar-bg: rgb(21 16 11 / 0.88);
+    --wfms-tabs-track: #1f1811;
+    --wfms-border: rgb(217 179 130 / 0.14);
+}
+
+/* Preset: Midnight Cyan */
+:root[data-wfms-preset='midnight_cyan'] {
+    --wfms-canvas: #f4f9fb;
+    --wfms-surface-subtle: #e9f3f7;
+    --wfms-input-bg: #edf5f8;
+    --wfms-sidebar-bg: #f7fbfd;
+    --wfms-topbar-bg: rgb(244 249 251 / 0.9);
+    --wfms-border: #dae8ee;
+    --wfms-border-strong: #bed7e1;
+}
+
+:root.dark[data-wfms-preset='midnight_cyan'] {
+    --wfms-canvas: #080f18;
+    --wfms-surface: #0e1826;
+    --wfms-surface-subtle: #142235;
+    --wfms-input-bg: #142235;
+    --wfms-sidebar-bg: #0b131e;
+    --wfms-topbar-bg: rgb(8 15 24 / 0.88);
+    --wfms-tabs-track: #0e1826;
+    --wfms-border: rgb(103 232 249 / 0.13);
+}
+
+/* Preset: Sharp Technical (calibrated from Filament Sharp) */
+:root[data-wfms-preset='modern_slate'] {
+    --wfms-radius-sm: 0.2rem;
+    --wfms-radius-md: 0.25rem;
+    --wfms-radius-lg: 0.35rem;
+    --wfms-radius-xl: 0.45rem;
+    --wfms-radius-pill: 0.25rem;
+
+    --wfms-canvas: oklch(0.967 0.001 286.375);
+    --wfms-surface: #ffffff;
+    --wfms-surface-subtle: #f4f5f7;
+    --wfms-input-bg: #ffffff;
+    --wfms-sidebar-bg: #ffffff;
+    --wfms-topbar-bg: rgb(255 255 255 / 0.9);
+    --wfms-tabs-track: #eef0f4;
+    --wfms-border: rgb(15 23 42 / 0.1);
+    --wfms-border-strong: rgb(15 23 42 / 0.18);
+    --wfms-shadow-card: 0 0 0 1px rgb(15 23 42 / 0.06);
+}
+
+:root.dark[data-wfms-preset='modern_slate'] {
+    --wfms-canvas: #0b0f17;
+    --wfms-surface: #111827;
+    --wfms-surface-subtle: #161f30;
+    --wfms-input-bg: #161f30;
+    --wfms-sidebar-bg: #0f1522;
+    --wfms-topbar-bg: rgb(15 21 34 / 0.88);
+    --wfms-tabs-track: #182234;
+    --wfms-border: rgb(148 163 184 / 0.14);
+    --wfms-border-strong: rgb(148 163 184 / 0.24);
+}
+
+/* Preset: Crisp / Noir Depth (calibrated from Filament Noir) */
+:root[data-wfms-preset='crisp_paper'] {
+    --wfms-radius-sm: 0.375rem;
+    --wfms-radius-md: 0.5rem;
+    --wfms-radius-lg: 0.625rem;
+    --wfms-radius-xl: 0.75rem;
+    --wfms-radius-pill: 0.5rem;
+
+    --wfms-canvas: #fcfcfd;
+    --wfms-surface: #ffffff;
+    --wfms-surface-subtle: #f4f4f5;
+    --wfms-input-bg: #ffffff;
+    --wfms-sidebar-bg: #fafafa;
+    --wfms-topbar-bg: rgb(255 255 255 / 0.94);
+    --wfms-tabs-track: #f1f1f4;
+    --wfms-border: #e4e4e7;
+    --wfms-border-strong: #d4d4d8;
+}
+
+:root.dark[data-wfms-preset='crisp_paper'] {
+    --wfms-canvas: oklch(0.141 0.005 285.823);
+    --wfms-surface: oklch(0.167 0.005 285.8);
+    --wfms-surface-subtle: oklch(0.2 0.006 285.8);
+    --wfms-input-bg: oklch(0.19 0.005 285.8);
+    --wfms-sidebar-bg: oklch(0.13 0.005 285.8);
+    --wfms-topbar-bg: oklch(0.141 0.005 285.823 / 0.9);
+    --wfms-tabs-track: oklch(0.167 0.005 285.8);
+    --wfms-border: oklch(0.985 0 0 / 0.1);
+    --wfms-border-strong: oklch(0.985 0 0 / 0.18);
+}
+
+:root[data-wfms-density='compact'] {
+    /* Calibrated directly from Filament demo (?compact=1): ~41px table row, 32px btn/input */
+    --wfms-card-pad: 0.9rem 1rem 1rem;
+    --wfms-section-pad: 1rem;
+    --wfms-cell-py: 0.65rem;
+    --wfms-cell-px: 0.625rem;
+    --wfms-toolbar-py: 0.5rem;
+    --wfms-toolbar-px: 1rem;
+    --wfms-nav-py: 0.35rem;
+    --wfms-btn-py: 0.45rem;
+    --wfms-btn-px: 1.05rem;
+    --wfms-input-py: 0.25rem;
+    --wfms-select-min-h: 2rem;
+    --wfms-main-px: 1.5rem;
+    --wfms-page-gap: 1rem;
+    --wfms-field-gap: 0.35rem;
+    --wfms-toggle-gap: 0.5rem;
+    --wfms-wizard-step-py: 0.65rem;
+    --wfms-wizard-step-px: 1rem;
+    --wfms-wizard-pad: 1rem;
+}
+
+:root[data-wfms-density='ultra_compact'] {
+    --wfms-card-pad: 0.75rem 0.875rem;
+    --wfms-section-pad: 0.85rem;
+    --wfms-cell-py: 0.3rem;
+    --wfms-cell-px: 0.5rem;
+    --wfms-toolbar-py: 0.375rem;
+    --wfms-toolbar-px: 0.85rem;
+    --wfms-nav-py: 0.275rem;
+    --wfms-btn-py: 0.275rem;
+    --wfms-btn-px: 0.8rem;
+    --wfms-input-py: 0.15rem;
+    --wfms-select-min-h: 1.75rem;
+    --wfms-main-px: 1.25rem;
+    --wfms-page-gap: 0.85rem;
+    --wfms-field-gap: 0.25rem;
+    --wfms-toggle-gap: 0.375rem;
+    --wfms-wizard-step-py: 0.5rem;
+    --wfms-wizard-step-px: 0.85rem;
+    --wfms-wizard-pad: 0.85rem;
+}
+
+:root[data-wfms-btn-radius='none'] {
+    --wfms-btn-radius: 0px;
+}
+
+:root[data-wfms-btn-radius='sm'] {
+    --wfms-btn-radius: 0.375rem;
+}
+
+:root[data-wfms-btn-radius='md'] {
+    --wfms-btn-radius: 0.625rem;
+}
+
+:root[data-wfms-btn-radius='lg'] {
+    --wfms-btn-radius: 0.875rem;
+}
+
+:root[data-wfms-btn-radius='pill'] {
+    --wfms-btn-radius: 9999px;
+}
+
+:root[data-wfms-nav-radius='none'] {
+    --wfms-nav-radius: 0px;
+}
+
+:root[data-wfms-nav-radius='sm'] {
+    --wfms-nav-radius: 0.375rem;
+}
+
+:root[data-wfms-nav-radius='md'] {
+    --wfms-nav-radius: 0.625rem;
+}
+
+:root[data-wfms-nav-radius='lg'] {
+    --wfms-nav-radius: 0.875rem;
+}
+
+:root[data-wfms-nav-radius='pill'] {
+    --wfms-nav-radius: 9999px;
+}
+
+:root.dark {
+    --wfms-row-stripe: color-mix(in oklch, var(--primary-500) 7%, transparent);
+    --wfms-icon-color: var(--primary-400);
+}
+
+:root[data-wfms-btn-radius='none'] {
+    --wfms-btn-radius: 0px;
+}
+
+:root[data-wfms-btn-radius='sm'] {
+    --wfms-btn-radius: 0.375rem;
+}
+
+:root[data-wfms-btn-radius='md'] {
+    --wfms-btn-radius: 0.625rem;
+}
+
+:root[data-wfms-btn-radius='lg'] {
+    --wfms-btn-radius: 0.875rem;
+}
+
+:root[data-wfms-btn-radius='pill'] {
+    --wfms-btn-radius: 9999px;
+}
+
+:root[data-wfms-nav-radius='none'] {
+    --wfms-nav-radius: 0px;
+}
+
+:root[data-wfms-nav-radius='sm'] {
+    --wfms-nav-radius: 0.375rem;
+}
+
+:root[data-wfms-nav-radius='md'] {
+    --wfms-nav-radius: 0.625rem;
+}
+
+:root[data-wfms-nav-radius='lg'] {
+    --wfms-nav-radius: 0.875rem;
+}
+
+:root[data-wfms-nav-radius='pill'] {
+    --wfms-nav-radius: 9999px;
+}
+
+:root.dark {
+    --wfms-row-stripe: color-mix(in oklch, var(--primary-500) 7%, transparent);
+    --wfms-icon-color: var(--primary-400);
+}

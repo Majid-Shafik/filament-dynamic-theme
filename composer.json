@@ -1,0 +1,70 @@
+{
+    "name": "majid-shafik/filament-dynamic-theme",
+    "description": "Enterprise Dynamic Theme & Design System plugin for Filament 5 with 12 curated presets, runtime OKLCH 11-shade palette generation (no rebuild needed), 3 density modes, button & sidebar radius controls, icon coloring, and native RTL/LTR support.",
+    "type": "library",
+    "keywords": [
+        "laravel",
+        "filament",
+        "filamentphp",
+        "filament-plugin",
+        "filament-theme",
+        "design-system",
+        "dynamic-colors",
+        "oklch",
+        "dark-mode",
+        "rtl"
+    ],
+    "homepage": "https://github.com/Majid-Shafik/filament-dynamic-theme",
+    "support": {
+        "issues": "https://github.com/Majid-Shafik/filament-dynamic-theme/issues",
+        "source": "https://github.com/Majid-Shafik/filament-dynamic-theme"
+    },
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Majid Shafik",
+            "homepage": "https://github.com/Majid-Shafik",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.2",
+        "filament/filament": "^5.0",
+        "spatie/laravel-package-tools": "^1.15"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.0",
+        "orchestra/testbench": "^10.0|^11.0",
+        "pestphp/pest": "^3.7|^4.0",
+        "pestphp/pest-plugin-laravel": "^3.0|^4.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "MajidShafik\\FilamentDynamicTheme\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "MajidShafik\\FilamentDynamicTheme\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "pest",
+        "test:lint": "pint --test"
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "MajidShafik\\FilamentDynamicTheme\\FilamentDynamicThemeServiceProvider"
+            ]
+        }
+    },
+    "config": {
+        "sort-packages": true,
+        "allow-plugins": {
+            "pestphp/pest-plugin": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

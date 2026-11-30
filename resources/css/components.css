@@ -1,0 +1,357 @@
+/* ==========================================================================
+   WFMS Enterprise Component Layer
+   Targets only Filament's official public .fi-* component hooks and
+   WFMS-owned .wfms-* classes, using logical properties for RTL/LTR parity.
+   ========================================================================== */
+
+/* Canvas & Typography */
+.fi-body {
+    background-color: var(--wfms-canvas);
+    font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Sidebar Shell & Navigation */
+.fi-sidebar {
+    background-color: var(--wfms-sidebar-bg);
+    border-inline-end: 1px solid var(--wfms-border);
+}
+
+.fi-sidebar-header {
+    border-bottom: 1px solid var(--wfms-border);
+}
+
+.fi-sidebar-item-btn {
+    border-radius: var(--wfms-nav-radius);
+    padding-block: var(--wfms-nav-py);
+    padding-inline: 0.85rem;
+    transition: background-color 150ms ease, color 150ms ease, box-shadow 150ms ease;
+}
+
+.fi-sidebar-item.fi-sidebar-item-has-url > .fi-sidebar-item-btn:hover,
+.fi-sidebar-item.fi-sidebar-item-has-url > .fi-sidebar-item-btn:focus-visible {
+    background-color: var(--wfms-primary-soft);
+}
+
+.fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    background-color: var(--wfms-primary-soft-hover);
+    box-shadow: inset 0 0 0 1px var(--wfms-primary-border);
+}
+
+.dark .fi-sidebar-item.fi-active > .fi-sidebar-item-btn {
+    background-color: var(--wfms-primary-soft-hover);
+    box-shadow: inset 0 0 0 1px var(--wfms-primary-border);
+}
+
+:root[data-wfms-icon-coloring='1'] .fi-sidebar-item-btn > .fi-icon,
+:root[data-wfms-icon-coloring='1'] .fi-sidebar-group-btn > .fi-icon {
+    color: var(--wfms-icon-color);
+}
+
+/* Modern Frosted Topbar */
+.fi-topbar {
+    background-color: var(--wfms-topbar-bg);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    box-shadow: var(--wfms-shadow-topbar);
+    border-bottom: 1px solid var(--wfms-border);
+}
+
+/* Page Header */
+.fi-header-heading {
+    letter-spacing: -0.015em;
+}
+
+/* Sections & Cards */
+.fi-section {
+    background-color: var(--wfms-surface);
+    border-radius: var(--wfms-radius-lg);
+    border: 1px solid var(--wfms-border);
+    box-shadow: var(--wfms-shadow-card);
+}
+
+.fi-section-header {
+    padding-inline: var(--wfms-section-pad);
+}
+
+.fi-section-content {
+    padding: var(--wfms-section-pad);
+}
+
+/* Stats Overview Widgets */
+.fi-wi-stats-overview-stat {
+    background-color: var(--wfms-surface);
+    border-radius: var(--wfms-radius-lg);
+    border: 1px solid var(--wfms-border);
+    box-shadow: var(--wfms-shadow-card);
+    padding: var(--wfms-card-pad);
+    transition: border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
+}
+
+.fi-wi-stats-overview-stat:hover {
+    border-color: var(--wfms-primary-border);
+    transform: translateY(-1px);
+    box-shadow: var(--wfms-shadow-elevated);
+}
+
+.fi-wi-stats-overview-stat-value {
+    font-variant-numeric: tabular-nums;
+}
+
+/* Main Layout & Page Spacing */
+.fi-main {
+    padding-inline: var(--wfms-main-px);
+}
+
+.fi-page-content {
+    row-gap: var(--wfms-page-gap);
+}
+
+/* Tables */
+.fi-ta-ctn {
+    background-color: var(--wfms-surface);
+    border-radius: var(--wfms-radius-lg);
+    border: 1px solid var(--wfms-border);
+    box-shadow: var(--wfms-shadow-card);
+    overflow: hidden;
+}
+
+.fi-ta-header-toolbar {
+    background-color: var(--wfms-surface);
+    border-bottom: 1px solid var(--wfms-border);
+    padding-block: var(--wfms-toolbar-py);
+    padding-inline: var(--wfms-toolbar-px);
+}
+
+.fi-ta-table > thead > tr > th,
+.fi-ta-header-cell {
+    background-color: var(--wfms-surface-subtle);
+    font-weight: 600;
+    padding-block: var(--wfms-cell-py);
+    padding-inline: var(--wfms-cell-px);
+}
+
+.fi-ta-table > tbody > tr > .fi-ta-selection-cell,
+.fi-ta-table > tbody > tr > .fi-ta-cell:has(.fi-ta-record-checkbox),
+.fi-ta-table > tbody > tr > .fi-ta-cell:has(.fi-ta-actions),
+.fi-ta-table .fi-ta-actions-cell {
+    padding-block: var(--wfms-cell-py);
+    padding-inline: var(--wfms-cell-px);
+}
+
+.fi-ta-table .fi-ta-cell {
+    padding: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+.fi-ta-table .fi-ta-text:not(.fi-inline),
+.fi-ta-table.fi-ta-table-stacked-on-mobile .fi-ta-text,
+.fi-ta-table .fi-ta-icon:not(.fi-inline),
+.fi-ta-table .fi-ta-toggle,
+.fi-ta-table .fi-ta-select,
+.fi-ta-table .fi-ta-text-input,
+.fi-ta-table .fi-ta-color,
+.fi-ta-table .fi-ta-image {
+    padding-block: var(--wfms-cell-py);
+    padding-inline: var(--wfms-cell-px);
+}
+
+.fi-ta-table .fi-ta-cell > .fi-ta-actions {
+    padding-block: 0;
+    padding-inline: 0;
+}
+
+.fi-pagination {
+    padding-block: var(--wfms-toolbar-py);
+    padding-inline: var(--wfms-toolbar-px);
+}
+
+.fi-ta-row {
+    transition: background-color 120ms ease;
+}
+
+.fi-ta-row.fi-striped {
+    background-color: var(--wfms-row-stripe);
+}
+
+/* Inputs, Selects & Focus Rings (Warm Sand Tinted Fill in Soft Mode) */
+.fi-input-wrp {
+    background-color: var(--wfms-input-bg);
+    border-radius: var(--wfms-radius-sm);
+    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.fi-input-wrp .fi-input,
+.fi-input-wrp select.fi-select-input,
+.fi-input-wrp .fi-select-input-btn {
+    padding-block: var(--wfms-input-py);
+}
+
+.fi-input-wrp .fi-select-input div[x-ref='select'],
+.fi-input-wrp .fi-select-input .fi-select-input-btn {
+    min-height: var(--wfms-select-min-h);
+}
+
+.fi-fo-field {
+    row-gap: var(--wfms-field-gap);
+}
+
+.fi-fo-toggle-buttons:not(.fi-btn-group) {
+    gap: var(--wfms-toggle-gap);
+}
+
+.fi-sc-wizard-header-step-btn {
+    padding-block: var(--wfms-wizard-step-py);
+    padding-inline: var(--wfms-wizard-step-px);
+}
+
+.fi-sc-wizard.fi-contained .fi-sc-wizard-step.fi-active {
+    padding: var(--wfms-wizard-pad);
+}
+
+.fi-sc-wizard.fi-contained .fi-sc-wizard-footer {
+    padding-inline: var(--wfms-wizard-pad);
+    padding-bottom: var(--wfms-wizard-pad);
+}
+
+.fi-input-wrp:focus-within {
+    background-color: var(--wfms-surface);
+    box-shadow: 0 0 0 3px var(--wfms-primary-ring);
+}
+
+/* Buttons & Badges */
+.fi-btn:not(.fi-size-xs) {
+    border-radius: var(--wfms-btn-radius);
+    padding-block: var(--wfms-btn-py);
+    padding-inline: var(--wfms-btn-px);
+    font-weight: 600;
+    transition: transform 120ms ease, box-shadow 150ms ease, background-color 150ms ease;
+}
+
+.fi-btn.fi-size-xs {
+    border-radius: var(--wfms-btn-radius);
+}
+
+.fi-btn:active:not(:disabled) {
+    transform: translateY(0.5px);
+}
+
+.fi-badge {
+    border-radius: var(--wfms-radius-pill);
+    font-weight: 600;
+}
+
+/* Tabs (Segmented Pill Bar calibrated from Filament Soft) */
+.fi-tabs {
+    background-color: var(--wfms-tabs-track);
+    border: 1px solid var(--wfms-border);
+    box-shadow: var(--wfms-shadow-card);
+    border-radius: var(--wfms-radius-pill);
+    padding: 0.35rem 0.5rem;
+}
+
+.fi-tabs-item {
+    border-radius: var(--wfms-radius-pill);
+}
+
+.fi-tabs-item-active {
+    background-color: var(--wfms-primary-soft);
+}
+
+/* Modals & Notifications */
+.fi-modal-window {
+    border-radius: var(--wfms-radius-xl);
+    border: 1px solid var(--wfms-border);
+    box-shadow: var(--wfms-shadow-elevated);
+}
+
+.fi-no-notification {
+    border-radius: var(--wfms-radius-md);
+    border: 1px solid var(--wfms-border);
+    box-shadow: var(--wfms-shadow-elevated);
+}
+
+/* Auth / Simple Layout Card */
+.fi-simple-main {
+    background-color: var(--wfms-surface);
+    border-radius: var(--wfms-radius-xl);
+    border: 1px solid var(--wfms-border);
+    box-shadow: var(--wfms-shadow-elevated);
+}
+
+/* WFMS Custom Topbar User Chip */
+.wfms-topbar-user-info {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+    white-space: nowrap;
+    max-width: 24rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    padding: 0.3rem 0.7rem;
+    border-radius: 9999px;
+    background-color: var(--wfms-surface-subtle);
+    border: 1px solid var(--wfms-border);
+}
+
+.wfms-topbar-user-name {
+    font-weight: 600;
+    color: var(--gray-950);
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.wfms-topbar-user-role {
+    font-weight: 600;
+    font-size: 0.78rem;
+    color: var(--primary-600);
+}
+
+.dark .wfms-topbar-user-name {
+    color: var(--white, #ffffff);
+}
+
+.dark .wfms-topbar-user-role {
+    color: var(--primary-400);
+}
+
+/* WFMS Theme Settings Live Preview Component */
+.wfms-preview-card {
+    border-radius: var(--wfms-radius-lg);
+    border: 1px solid var(--wfms-border);
+    background-color: var(--wfms-surface-subtle);
+    padding: 1.25rem;
+    display: grid;
+    gap: 1rem;
+}
+
+.wfms-preview-swatches {
+    display: grid;
+    grid-template-columns: repeat(11, minmax(0, 1fr));
+    gap: 0.35rem;
+}
+
+@media (max-width: 768px) {
+    .wfms-preview-swatches {
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+}
+
+.wfms-preview-swatch {
+    border-radius: var(--wfms-radius-sm);
+    padding: 0.55rem 0.25rem;
+    text-align: center;
+    font-size: 0.7rem;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    border: 1px solid rgb(15 23 42 / 0.08);
+}
+
+.wfms-preview-elements {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+}
