@@ -2,6 +2,11 @@
 
 All notable changes to `filament-dynamic-theme` will be documented in this file.
 
+## 1.2.2 - 2026-12-01
+
+### Improved
+- Keep `sidebar_icon_color_mode` and `sidebar_item_radius` visible and disabled (`->disabled(...)`) when their toggles are off so the 2-column layout stays balanced.
+
 ## 1.2.1 - 2026-12-01
 
 ### Fixed

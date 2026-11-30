@@ -293,12 +293,13 @@ class ThemeSettingsPage extends Page
                             ->options(ThemePaletteService::sidebarIconColorModeOptions())
                             ->native(false)
                             ->live()
-                            ->visible(fn (Get $get): bool => (bool) $get('sidebar_icon_coloring')),
+                            ->disabled(fn (Get $get): bool => ! (bool) $get('sidebar_icon_coloring')),
                         ColorPicker::make('sidebar_icon_color')
                             ->label(__('filament-dynamic-theme::dynamic-theme.fields.sidebar_icon_color'))
                             ->hex()
                             ->live()
-                            ->visible(fn (Get $get): bool => (bool) $get('sidebar_icon_coloring') && $get('sidebar_icon_color_mode') === 'custom'),
+                            ->visible(fn (Get $get): bool => (bool) $get('sidebar_icon_coloring') && $get('sidebar_icon_color_mode') === 'custom')
+                            ->columnSpanFull(),
                         Toggle::make('sidebar_item_rounded')
                             ->label(__('filament-dynamic-theme::dynamic-theme.fields.sidebar_item_rounded'))
                             ->helperText(__('filament-dynamic-theme::dynamic-theme.fields.sidebar_item_rounded_help'))
@@ -308,7 +309,7 @@ class ThemeSettingsPage extends Page
                             ->label(__('filament-dynamic-theme::dynamic-theme.fields.sidebar_item_radius'))
                             ->options(ThemePaletteService::sidebarItemRadiusOptions())
                             ->native(false)
-                            ->visible(fn (Get $get): bool => (bool) $get('sidebar_item_rounded'))
+                            ->disabled(fn (Get $get): bool => ! (bool) $get('sidebar_item_rounded'))
                             ->required(),
                     ])
                     ->columns(2),
