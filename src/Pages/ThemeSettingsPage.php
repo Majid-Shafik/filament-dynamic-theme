@@ -350,6 +350,7 @@ class ThemeSettingsPage extends Page
 
         $record->fill([
             'user_id' => $scopeUserId,
+            'is_active' => true,
             'theme_preset' => array_key_exists((string) ($state['theme_preset'] ?? ''), ThemePaletteService::themePresetOptions())
                 ? (string) $state['theme_preset']
                 : $defaults['theme_preset'],
@@ -401,6 +402,7 @@ class ThemeSettingsPage extends Page
 
         $record->fill([
             ...$defaults,
+            'is_active' => false,
             'user_id' => $scopeUserId,
             'updated_by_id' => Filament::auth()->id(),
         ])->save();

@@ -2,6 +2,11 @@
 
 All notable changes to `filament-dynamic-theme` will be documented in this file.
 
+## 1.2.0 - 2026-11-30
+
+### Changed
+- **True Native Restore**: Clicking "Restore Defaults" now disables all custom theme overrides (`is_active = false`, `data-wfms-active="0"`), returning the panel's colors, typography, buttons, tables, density, and sidebar to stock Filament defaults until settings are saved again.
+
 ## 1.1.1 - 2026-11-30
 
 ### Fixed

@@ -4,6 +4,7 @@
    WFMS-owned .wfms-* classes, using logical properties for RTL/LTR parity.
    ========================================================================== */
 
+:root[data-wfms-active='1'] {
 /* Canvas & Typography */
 .fi-body {
     background-color: var(--wfms-canvas);
@@ -277,6 +278,7 @@
     border-radius: var(--wfms-radius-xl);
     border: 1px solid var(--wfms-border);
     box-shadow: var(--wfms-shadow-elevated);
+}
 }
 
 /* WFMS Custom Topbar User Chip */

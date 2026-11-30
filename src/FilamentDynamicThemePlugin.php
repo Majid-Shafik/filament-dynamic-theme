@@ -148,11 +148,23 @@ class FilamentDynamicThemePlugin implements Plugin
             ->darkMode(true)
             ->bootUsing(function (Panel $panel): void {
                 $settings = ThemeSetting::resolved();
+                if (! $settings['is_active']) {
+                    return;
+                }
+
                 $panel->defaultThemeMode(ThemePaletteService::resolveThemeMode($settings['default_theme_mode']));
             })
-            ->font(fn (): string => ThemeSetting::resolved()['font_family'])
+            ->font(function (): string {
+                $settings = ThemeSetting::resolved();
+
+                return $settings['is_active'] ? $settings['font_family'] : 'Inter Variable';
+            })
             ->colors(function (): array {
                 $settings = ThemeSetting::resolved();
+
+                if (! $settings['is_active']) {
+                    return [];
+                }
 
                 return [
                     'primary' => ThemePaletteService::generatePrimaryPalette($settings['primary_color']),
@@ -168,6 +180,10 @@ class FilamentDynamicThemePlugin implements Plugin
                 function (): HtmlString {
                     $settings = ThemeSetting::resolved();
 
+                    if (! $settings['is_active']) {
+                        return new HtmlString('<script>document.documentElement.dataset.wfmsActive = "0"; delete document.documentElement.dataset.wfmsPreset; delete document.documentElement.dataset.wfmsDensity; delete document.documentElement.dataset.wfmsBtnRadius; delete document.documentElement.dataset.wfmsIconColoring; delete document.documentElement.dataset.wfmsNavRadius; document.documentElement.style.removeProperty("--wfms-icon-color");</script>');
+                    }
+
                     $iconColorScript = $settings['sidebar_icon_coloring'] && $settings['sidebar_icon_color'] !== null
                         ? sprintf('document.documentElement.style.setProperty("--wfms-icon-color", %s);', json_encode($settings['sidebar_icon_color']))
                         : 'document.documentElement.style.removeProperty("--wfms-icon-color");';
@@ -175,7 +191,7 @@ class FilamentDynamicThemePlugin implements Plugin
                     $navRadius = $settings['sidebar_item_rounded'] ? $settings['sidebar_item_radius'] : 'none';
 
                     return new HtmlString(sprintf(
-                        '<script>document.documentElement.dataset.wfmsPreset = %s; document.documentElement.dataset.wfmsDensity = %s; document.documentElement.dataset.wfmsBtnRadius = %s; document.documentElement.dataset.wfmsIconColoring = %s; document.documentElement.dataset.wfmsNavRadius = %s; %s</script>',
+                        '<script>document.documentElement.dataset.wfmsActive = "1"; document.documentElement.dataset.wfmsPreset = %s; document.documentElement.dataset.wfmsDensity = %s; document.documentElement.dataset.wfmsBtnRadius = %s; document.documentElement.dataset.wfmsIconColoring = %s; document.documentElement.dataset.wfmsNavRadius = %s; %s</script>',
                         json_encode($settings['theme_preset']),
                         json_encode($settings['density']),
                         json_encode($settings['button_radius']),

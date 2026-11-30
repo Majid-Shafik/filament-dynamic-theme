@@ -16,6 +16,7 @@ class ThemeSetting extends Model
 {
     protected $fillable = [
         'user_id',
+        'is_active',
         'theme_preset',
         'primary_color',
         'gray_palette',
@@ -55,6 +56,7 @@ class ThemeSetting extends Model
         $configured = (array) config('filament-dynamic-theme.defaults', []);
 
         return [
+            'is_active' => true,
             'theme_preset' => (string) ($configured['theme_preset'] ?? ThemePaletteService::DEFAULT_PRESET),
             'primary_color' => ThemePaletteService::normalizeHex((string) ($configured['primary_color'] ?? ThemePaletteService::DEFAULT_PRIMARY_HEX)),
             'gray_palette' => (string) ($configured['gray_palette'] ?? 'stone'),
@@ -146,6 +148,7 @@ class ThemeSetting extends Model
                 }
 
                 return [
+                    'is_active' => (bool) ($record->is_active ?? true),
                     'theme_preset' => array_key_exists((string) $record->theme_preset, ThemePaletteService::themePresetOptions())
                         ? (string) $record->theme_preset
                         : $defaults['theme_preset'],
