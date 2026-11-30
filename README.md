@@ -76,7 +76,13 @@ php artisan vendor:publish --tag="filament-dynamic-theme-config"
 
 ### Register the Vite Theme CSS
 
-In your Filament panel's `theme.css` (e.g. `resources/css/filament/admin/theme.css`), import the package theme after Filament's base theme:
+If your panel does not have a custom Vite theme yet, generate one first:
+
+```bash
+php artisan make:filament-theme
+```
+
+In `resources/css/filament/admin/theme.css`, import the package theme after Filament's base theme:
 
 ```css
 @import '../../../../vendor/filament/filament/resources/css/theme.css';
@@ -85,6 +91,19 @@ In your Filament panel's `theme.css` (e.g. `resources/css/filament/admin/theme.c
 @source '../../../../resources/views/filament/**/*';
 
 @import '../../../../vendor/majid-shafik/filament-dynamic-theme/resources/css/theme.css';
+```
+
+Make sure `resources/css/filament/admin/theme.css` is registered in `vite.config.js` inside the `input` array:
+
+```js
+laravel({
+    input: [
+        'resources/css/app.css',
+        'resources/js/app.js',
+        'resources/css/filament/admin/theme.css',
+    ],
+    refresh: true,
+})
 ```
 
 Then run `npm run build` once. After that, all runtime color, preset, font, density, radius, and icon changes apply instantly without rebuilding CSS.
