@@ -73,62 +73,62 @@ class ThemePaletteService
     {
         return [
             'warm_sand' => [
-                'label' => 'Soft Warm Sand (Sage Green)',
+                'label' => __('filament-dynamic-theme::dynamic-theme.options.theme_presets.warm_sand'),
                 'primary_color' => '#3B7A62',
                 'gray_palette' => 'stone',
             ],
             'ocean_breeze' => [
-                'label' => 'Ocean Breeze (Sky Blue)',
+                'label' => __('filament-dynamic-theme::dynamic-theme.options.theme_presets.ocean_breeze'),
                 'primary_color' => '#0284C7',
                 'gray_palette' => 'slate',
             ],
             'royal_indigo' => [
-                'label' => 'Royal Indigo',
+                'label' => __('filament-dynamic-theme::dynamic-theme.options.theme_presets.royal_indigo'),
                 'primary_color' => '#4F46E5',
                 'gray_palette' => 'slate',
             ],
             'imperial_violet' => [
-                'label' => 'Imperial Violet',
+                'label' => __('filament-dynamic-theme::dynamic-theme.options.theme_presets.imperial_violet'),
                 'primary_color' => '#7C3AED',
                 'gray_palette' => 'gray',
             ],
             'emerald_mint' => [
-                'label' => 'Emerald Mint',
+                'label' => __('filament-dynamic-theme::dynamic-theme.options.theme_presets.emerald_mint'),
                 'primary_color' => '#059669',
                 'gray_palette' => 'gray',
             ],
             'warm_amber' => [
-                'label' => 'Warm Amber',
+                'label' => __('filament-dynamic-theme::dynamic-theme.options.theme_presets.warm_amber'),
                 'primary_color' => '#D97706',
                 'gray_palette' => 'stone',
             ],
             'crimson_rose' => [
-                'label' => 'Crimson Rose',
+                'label' => __('filament-dynamic-theme::dynamic-theme.options.theme_presets.crimson_rose'),
                 'primary_color' => '#BE123C',
                 'gray_palette' => 'stone',
             ],
             'nordic_teal' => [
-                'label' => 'Nordic Teal',
+                'label' => __('filament-dynamic-theme::dynamic-theme.options.theme_presets.nordic_teal'),
                 'primary_color' => '#0F766E',
                 'gray_palette' => 'slate',
             ],
             'bronze_espresso' => [
-                'label' => 'Bronze Espresso',
+                'label' => __('filament-dynamic-theme::dynamic-theme.options.theme_presets.bronze_espresso'),
                 'primary_color' => '#9A5B25',
                 'gray_palette' => 'stone',
             ],
             'midnight_cyan' => [
-                'label' => 'Midnight Cyan',
+                'label' => __('filament-dynamic-theme::dynamic-theme.options.theme_presets.midnight_cyan'),
                 'primary_color' => '#0891B2',
                 'gray_palette' => 'zinc',
             ],
             'modern_slate' => [
-                'label' => 'Sharp Technical (Royal Blue)',
+                'label' => __('filament-dynamic-theme::dynamic-theme.options.theme_presets.modern_slate'),
                 'primary_color' => '#1D4ED8',
                 'gray_palette' => 'slate',
             ],
             'crisp_paper' => [
-                'label' => 'Noir / Crisp Paper',
+                'label' => __('filament-dynamic-theme::dynamic-theme.options.theme_presets.crisp_paper'),
                 'primary_color' => '#3F3F46',
                 'gray_palette' => 'zinc',
             ],
@@ -249,14 +249,14 @@ class ThemePaletteService
     public static function presetColors(): array
     {
         return [
-            '#0F766E' => 'Teal (#0F766E)',
-            '#1D4ED8' => 'Royal Blue (#1D4ED8)',
-            '#4F46E5' => 'Indigo (#4F46E5)',
-            '#D97706' => 'Amber (#D97706)',
-            '#059669' => 'Emerald (#059669)',
-            '#7C3AED' => 'Violet (#7C3AED)',
-            '#BE123C' => 'Rose (#BE123C)',
-            '#0284C7' => 'Sky (#0284C7)',
+            '#0F766E' => __('filament-dynamic-theme::dynamic-theme.options.preset_colors.#0F766E'),
+            '#1D4ED8' => __('filament-dynamic-theme::dynamic-theme.options.preset_colors.#1D4ED8'),
+            '#4F46E5' => __('filament-dynamic-theme::dynamic-theme.options.preset_colors.#4F46E5'),
+            '#D97706' => __('filament-dynamic-theme::dynamic-theme.options.preset_colors.#D97706'),
+            '#059669' => __('filament-dynamic-theme::dynamic-theme.options.preset_colors.#059669'),
+            '#7C3AED' => __('filament-dynamic-theme::dynamic-theme.options.preset_colors.#7C3AED'),
+            '#BE123C' => __('filament-dynamic-theme::dynamic-theme.options.preset_colors.#BE123C'),
+            '#0284C7' => __('filament-dynamic-theme::dynamic-theme.options.preset_colors.#0284C7'),
         ];
     }
 

@@ -2,6 +2,12 @@
 
 All notable changes to `filament-dynamic-theme` will be documented in this file.
 
+## 1.1.1 - 2026-11-30
+
+### Fixed
+- Localized all 12 theme preset names and 8 quick brand color labels in English and Arabic.
+- Clarified `vite.config.js` `input` registration in `README.md`.
+
 ## 1.1.0 - 2026-11-30
 
 ### Added
