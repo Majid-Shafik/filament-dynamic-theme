@@ -2,6 +2,12 @@
 
 All notable changes to `filament-dynamic-theme` will be documented in this file.
 
+## 1.2.1 - 2026-12-01
+
+### Fixed
+- Prevent `Undefined array key "is_active"` when upgrading from v1.x with a warm cache by merging `$defaults` in `ThemeSetting::resolved()`, bumping default `cache_key` to `v2`, and adding defensive null-coalescing in `FilamentDynamicThemePlugin`.
+- Added idempotent incremental migration `add_is_active_to_theme_settings_table` for seamless upgrades from earlier releases.
+
 ## 1.2.0 - 2026-11-30
 
 ### Changed

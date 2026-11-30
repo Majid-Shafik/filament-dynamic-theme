@@ -13,7 +13,7 @@ return [
     | Cache Key & TTL (in seconds)
     |--------------------------------------------------------------------------
     */
-    'cache_key' => 'filament_dynamic_theme:settings:v1',
+    'cache_key' => 'filament_dynamic_theme:settings:v2',
     'cache_ttl' => 600,
 
     /*

@@ -138,7 +138,7 @@ class ThemeSetting extends Model
                 return $defaults;
             }
 
-            return Cache::remember($cacheKey, now()->addSeconds($ttl), function () use ($defaults, $userId): array {
+            $cached = Cache::remember($cacheKey, now()->addSeconds($ttl), function () use ($defaults, $userId): array {
                 $record = $userId !== null
                     ? (self::query()->where('user_id', $userId)->first() ?? self::query()->whereNull('user_id')->first())
                     : self::query()->whereNull('user_id')->first();
@@ -178,6 +178,8 @@ class ThemeSetting extends Model
                         : $defaults['sidebar_item_radius'],
                 ];
             });
+
+            return [...$defaults, ...(is_array($cached) ? $cached : [])];
         } catch (Throwable) {
             return $defaults;
         }

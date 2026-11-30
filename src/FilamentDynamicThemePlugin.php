@@ -148,7 +148,7 @@ class FilamentDynamicThemePlugin implements Plugin
             ->darkMode(true)
             ->bootUsing(function (Panel $panel): void {
                 $settings = ThemeSetting::resolved();
-                if (! $settings['is_active']) {
+                if (! ($settings['is_active'] ?? true)) {
                     return;
                 }
 
@@ -157,12 +157,12 @@ class FilamentDynamicThemePlugin implements Plugin
             ->font(function (): string {
                 $settings = ThemeSetting::resolved();
 
-                return $settings['is_active'] ? $settings['font_family'] : 'Inter Variable';
+                return ($settings['is_active'] ?? true) ? $settings['font_family'] : 'Inter Variable';
             })
             ->colors(function (): array {
                 $settings = ThemeSetting::resolved();
 
-                if (! $settings['is_active']) {
+                if (! ($settings['is_active'] ?? true)) {
                     return [];
                 }
 
@@ -180,7 +180,7 @@ class FilamentDynamicThemePlugin implements Plugin
                 function (): HtmlString {
                     $settings = ThemeSetting::resolved();
 
-                    if (! $settings['is_active']) {
+                    if (! ($settings['is_active'] ?? true)) {
                         return new HtmlString('<script>document.documentElement.dataset.wfmsActive = "0"; delete document.documentElement.dataset.wfmsPreset; delete document.documentElement.dataset.wfmsDensity; delete document.documentElement.dataset.wfmsBtnRadius; delete document.documentElement.dataset.wfmsIconColoring; delete document.documentElement.dataset.wfmsNavRadius; document.documentElement.style.removeProperty("--wfms-icon-color");</script>');
                     }
 

@@ -16,6 +16,9 @@ class FilamentDynamicThemeServiceProvider extends PackageServiceProvider
             ->hasConfigFile()
             ->hasViews()
             ->hasTranslations()
-            ->hasMigration('create_theme_settings_table');
+            ->hasMigrations([
+                'create_theme_settings_table',
+                'add_is_active_to_theme_settings_table',
+            ]);
     }
 }
