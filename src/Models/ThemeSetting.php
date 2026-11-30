@@ -56,7 +56,7 @@ class ThemeSetting extends Model
         $configured = (array) config('filament-dynamic-theme.defaults', []);
 
         return [
-            'is_active' => true,
+            'is_active' => false,
             'theme_preset' => (string) ($configured['theme_preset'] ?? ThemePaletteService::DEFAULT_PRESET),
             'primary_color' => ThemePaletteService::normalizeHex((string) ($configured['primary_color'] ?? ThemePaletteService::DEFAULT_PRIMARY_HEX)),
             'gray_palette' => (string) ($configured['gray_palette'] ?? 'stone'),

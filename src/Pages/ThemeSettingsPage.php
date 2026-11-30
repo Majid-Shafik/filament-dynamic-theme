@@ -70,7 +70,7 @@ class ThemeSettingsPage extends Page
         $settings = ThemeSetting::resolved();
 
         $this->form->fill([
-            'theme_preset' => $settings['theme_preset'],
+            'theme_preset' => $settings['is_active'] ? $settings['theme_preset'] : null,
             'primary_color' => $settings['primary_color'],
             'primary_color_hex' => $settings['primary_color'],
             'preset_color' => array_key_exists($settings['primary_color'], ThemePaletteService::presetColors())
@@ -153,6 +153,7 @@ class ThemeSettingsPage extends Page
                     ->schema([
                         Select::make('theme_preset')
                             ->label(__('filament-dynamic-theme::dynamic-theme.fields.theme_preset'))
+                            ->placeholder(__('filament-dynamic-theme::dynamic-theme.fields.theme_preset_placeholder'))
                             ->options(ThemePaletteService::themePresetOptions())
                             ->native(false)
                             ->required()

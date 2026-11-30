@@ -24,6 +24,7 @@ return [
     ],
     'fields' => [
         'theme_preset' => 'Theme Preset (Surfaces & Borders)',
+        'theme_preset_placeholder' => 'System Default — Select a theme to customize',
         'compact_mode' => 'Compact Mode',
         'compact_mode_help' => 'Tightens table row height, inputs, and buttons across the panel.',
         'primary_color' => 'Primary Color Picker',

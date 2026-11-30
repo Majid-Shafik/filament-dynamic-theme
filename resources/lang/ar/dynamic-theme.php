@@ -24,6 +24,7 @@ return [
     ],
     'fields' => [
         'theme_preset' => 'طابع الثيم (الخلفيات والأسطح)',
+        'theme_preset_placeholder' => 'الافتراضي الأصلي للنظام — اختر ثيماً لتفعيله',
         'compact_mode' => 'ثيم مضغوط (Compact)',
         'compact_mode_help' => 'تقليص ارتفاع صفوف الجداول والحقول والأزرار على مستوى النظام',
         'primary_color' => 'منتقي اللون الأساسي',

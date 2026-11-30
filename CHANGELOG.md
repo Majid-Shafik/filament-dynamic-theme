@@ -2,6 +2,11 @@
 
 All notable changes to `filament-dynamic-theme` will be documented in this file.
 
+## 1.2.3 - 2026-12-01
+
+### Changed
+- **Preserve Existing Panel Theme on Install**: `is_active` now defaults to `false` before any settings are saved, and `theme_preset` displays a "System Default — Select a theme to customize" placeholder until the user explicitly chooses a theme and clicks Save.
+
 ## 1.2.2 - 2026-12-01
 
 ### Improved
