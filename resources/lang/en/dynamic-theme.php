@@ -43,6 +43,42 @@ return [
         'sidebar_item_rounded_help' => 'Enable rounded corners on active and hovered sidebar navigation items.',
         'sidebar_item_radius' => 'Sidebar Highlight Radius',
     ],
+    'options' => [
+        'theme_modes' => [
+            'system' => 'System (Auto)',
+            'light' => 'Light Mode',
+            'dark' => 'Dark Mode',
+        ],
+        'densities' => [
+            'comfortable' => 'Comfortable (Default)',
+            'compact' => 'Compact (~41px rows, 32px inputs)',
+            'ultra_compact' => 'Ultra Compact (Maximum density)',
+        ],
+        'button_radii' => [
+            'none' => 'Sharp (0px)',
+            'sm' => 'Small (6px)',
+            'md' => 'Medium (10px)',
+            'lg' => 'Large (14px)',
+            'pill' => 'Pill (9999px)',
+        ],
+        'sidebar_item_radii' => [
+            'sm' => 'Small (6px)',
+            'md' => 'Medium (10px)',
+            'lg' => 'Large (14px)',
+            'pill' => 'Pill (9999px)',
+        ],
+        'icon_color_modes' => [
+            'auto' => 'Auto (Matches Primary Theme Color)',
+            'custom' => 'Custom HEX Color',
+        ],
+        'gray_palettes' => [
+            'slate' => 'Slate (Cool Blue-Gray)',
+            'zinc' => 'Zinc (Neutral Cool)',
+            'gray' => 'Gray (Standard)',
+            'neutral' => 'Neutral (Pure)',
+            'stone' => 'Stone (Warm)',
+        ],
+    ],
     'preview' => [
         'heading' => 'Live Palette Preview (:color)',
         'meta' => 'Font: :font · Density: :density · Mode: :mode',

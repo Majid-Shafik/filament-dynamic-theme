@@ -164,11 +164,11 @@ class ThemePaletteService
     public static function grayPaletteOptions(): array
     {
         return [
-            'slate' => 'Slate (Cool Blue-Gray)',
-            'zinc' => 'Zinc (Neutral Cool)',
-            'gray' => 'Gray (Standard)',
-            'neutral' => 'Neutral (Pure)',
-            'stone' => 'Stone (Warm)',
+            'slate' => __('filament-dynamic-theme::dynamic-theme.options.gray_palettes.slate'),
+            'zinc' => __('filament-dynamic-theme::dynamic-theme.options.gray_palettes.zinc'),
+            'gray' => __('filament-dynamic-theme::dynamic-theme.options.gray_palettes.gray'),
+            'neutral' => __('filament-dynamic-theme::dynamic-theme.options.gray_palettes.neutral'),
+            'stone' => __('filament-dynamic-theme::dynamic-theme.options.gray_palettes.stone'),
         ];
     }
 
@@ -225,9 +225,9 @@ class ThemePaletteService
     public static function themeModeOptions(): array
     {
         return [
-            ThemeMode::System->value => 'System (Auto)',
-            ThemeMode::Light->value => 'Light Mode',
-            ThemeMode::Dark->value => 'Dark Mode',
+            ThemeMode::System->value => __('filament-dynamic-theme::dynamic-theme.options.theme_modes.system'),
+            ThemeMode::Light->value => __('filament-dynamic-theme::dynamic-theme.options.theme_modes.light'),
+            ThemeMode::Dark->value => __('filament-dynamic-theme::dynamic-theme.options.theme_modes.dark'),
         ];
     }
 
@@ -237,9 +237,9 @@ class ThemePaletteService
     public static function densityOptions(): array
     {
         return [
-            'comfortable' => 'Comfortable (Default)',
-            'compact' => 'Compact (~41px rows, 32px inputs)',
-            'ultra_compact' => 'Ultra Compact (Maximum data density)',
+            'comfortable' => __('filament-dynamic-theme::dynamic-theme.options.densities.comfortable'),
+            'compact' => __('filament-dynamic-theme::dynamic-theme.options.densities.compact'),
+            'ultra_compact' => __('filament-dynamic-theme::dynamic-theme.options.densities.ultra_compact'),
         ];
     }
 
@@ -266,11 +266,11 @@ class ThemePaletteService
     public static function buttonRadiusOptions(): array
     {
         return [
-            'none' => 'Sharp (0px)',
-            'sm' => 'Small (6px)',
-            'md' => 'Medium (10px)',
-            'lg' => 'Large (14px)',
-            'pill' => 'Pill (9999px)',
+            'none' => __('filament-dynamic-theme::dynamic-theme.options.button_radii.none'),
+            'sm' => __('filament-dynamic-theme::dynamic-theme.options.button_radii.sm'),
+            'md' => __('filament-dynamic-theme::dynamic-theme.options.button_radii.md'),
+            'lg' => __('filament-dynamic-theme::dynamic-theme.options.button_radii.lg'),
+            'pill' => __('filament-dynamic-theme::dynamic-theme.options.button_radii.pill'),
         ];
     }
 
@@ -291,8 +291,8 @@ class ThemePaletteService
     public static function sidebarIconColorModeOptions(): array
     {
         return [
-            'auto' => 'Auto (Matches Primary Theme Color)',
-            'custom' => 'Custom HEX Color',
+            'auto' => __('filament-dynamic-theme::dynamic-theme.options.icon_color_modes.auto'),
+            'custom' => __('filament-dynamic-theme::dynamic-theme.options.icon_color_modes.custom'),
         ];
     }
 
@@ -302,10 +302,10 @@ class ThemePaletteService
     public static function sidebarItemRadiusOptions(): array
     {
         return [
-            'sm' => 'Small (6px)',
-            'md' => 'Medium (10px)',
-            'lg' => 'Large (14px)',
-            'pill' => 'Pill (9999px)',
+            'sm' => __('filament-dynamic-theme::dynamic-theme.options.sidebar_item_radii.sm'),
+            'md' => __('filament-dynamic-theme::dynamic-theme.options.sidebar_item_radii.md'),
+            'lg' => __('filament-dynamic-theme::dynamic-theme.options.sidebar_item_radii.lg'),
+            'pill' => __('filament-dynamic-theme::dynamic-theme.options.sidebar_item_radii.pill'),
         ];
     }
 

@@ -7,7 +7,7 @@ An enterprise-grade **Dynamic Theme & Design System** plugin for **Filament 5** 
 
 Change your entire panel's visual identity, 11-shade OKLCH color palette (`50–950`), surface preset, typography, density (`comfortable` / `compact` / `ultra_compact`), button & sidebar corner radius, and sidebar icon coloring **at runtime from the database** — with **zero `npm run build` required after saving**.
 
-![Filament Dynamic Theme Banner](art/banner.png)
+![Filament Dynamic Theme — Warm Sand Light (English)](art/01-en-warm-sand-light.png)
 
 ---
 
@@ -34,8 +34,25 @@ Change your entire panel's visual identity, 11-shade OKLCH color palette (`50–
 - **Upgrade-Safe Architecture**: Zero `vendor/` edits, zero Blade view overrides — targets only Filament v5's official `.fi-*` hooks and `Panel` APIs
 - **Live Preview & JSON Export**: Real-time 50–950 palette and component preview before saving, plus one-click JSON export
 
-![Presets Showcase](art/presets-showcase.png)
-![Compact & Dark Mode](art/compact-dark-mode.png)
+## Screenshots
+
+### English (LTR)
+| Theme Settings (Warm Sand Light) | Data Table (Ocean Breeze Compact) |
+| --- | --- |
+| ![Warm Sand Light](art/01-en-warm-sand-light.png) | ![Ocean Breeze Light](art/02-en-ocean-breeze-table.png) |
+
+| Dark Mode Settings (Crimson Rose) | Dark Mode Ultra Compact (Royal Indigo) |
+| --- | --- |
+| ![Crimson Rose Dark](art/03-en-crimson-rose-dark.png) | ![Royal Indigo Dark](art/04-en-royal-indigo-dark-table.png) |
+
+### Arabic (RTL)
+| Theme Settings (Emerald Mint Light) | Data Table (Warm Amber Compact) |
+| --- | --- |
+| ![Emerald Mint Light](art/05-ar-emerald-mint-light.png) | ![Warm Amber Light](art/06-ar-warm-amber-table.png) |
+
+| Dark Mode Settings (Imperial Violet) | Data Table (Nordic Teal Comfortable) |
+| --- | --- |
+| ![Imperial Violet Dark](art/07-ar-imperial-violet-dark.png) | ![Nordic Teal Light](art/08-ar-nordic-teal-table.png) |
 
 ---
 

@@ -43,6 +43,42 @@ return [
         'sidebar_item_rounded_help' => 'تفعيل استدارة التظليل في القائمة الجانبية عند الاختيار أو التمرير.',
         'sidebar_item_radius' => 'مقدار استدارة تظليل القوائم',
     ],
+    'options' => [
+        'theme_modes' => [
+            'system' => 'تلقائي حسب النظام (System)',
+            'light' => 'الوضع الفاتح (Light)',
+            'dark' => 'الوضع الداكن (Dark)',
+        ],
+        'densities' => [
+            'comfortable' => 'مريحة (Comfortable — مساحات أوسع)',
+            'compact' => 'مضغوطة (Compact — 41px لصف الجدول)',
+            'ultra_compact' => 'مضغوطة جداً (Ultra Compact)',
+        ],
+        'button_radii' => [
+            'none' => 'حادة (0px — بدون استدارة)',
+            'sm' => 'انحناء خفيف (6px)',
+            'md' => 'انحناء متوسط (10px)',
+            'lg' => 'انحناء كبير (14px)',
+            'pill' => 'دائري بالكامل (Pill — 9999px)',
+        ],
+        'sidebar_item_radii' => [
+            'sm' => 'انحناء خفيف (6px)',
+            'md' => 'انحناء متوسط (10px)',
+            'lg' => 'انحناء كبير (14px)',
+            'pill' => 'دائري بالكامل (Pill — 9999px)',
+        ],
+        'icon_color_modes' => [
+            'auto' => 'تلقائي (متناسق مع اللون الأساسي للثيم)',
+            'custom' => 'لون مخصص (اختيار يدوي)',
+        ],
+        'gray_palettes' => [
+            'slate' => 'سليت (Slate — أزرق رمادي عصري)',
+            'zinc' => 'زنك (Zinc — رمادي محايد بارد)',
+            'gray' => 'رمادي قياسي (Gray)',
+            'neutral' => 'محايد نقي (Neutral)',
+            'stone' => 'ستون (Stone — دافئ)',
+        ],
+    ],
     'preview' => [
         'heading' => 'معاينة حية للوحة الألوان (:color)',
         'meta' => 'الخط: :font · الكثافة: :density · الوضع الافتراضي: :mode',
