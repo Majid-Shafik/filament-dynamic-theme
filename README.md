@@ -8,7 +8,7 @@ An enterprise-grade **Dynamic Theme & Design System** plugin for **Filament 5** 
 
 Change your entire panel's visual identity, 11-shade OKLCH color palette (`50–950`), surface preset, typography, density (`comfortable` / `compact` / `ultra_compact`), button & sidebar corner radius, and sidebar icon coloring **at runtime from the database** — with **zero `npm run build` required after saving**.
 
-![Filament Dynamic Theme — Warm Sand Light (English)](https://raw.githubusercontent.com/Majid-Shafik/filament-dynamic-theme/main/art/01-en-warm-sand-light.png)
+![Filament Dynamic Theme](https://raw.githubusercontent.com/Majid-Shafik/filament-dynamic-theme/main/art/banner.png)
 
 ---
 
