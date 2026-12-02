@@ -1,6 +1,7 @@
 # Filament Dynamic Theme
 
 [![Latest Version on Packagist](https://img.shields.io/packagist/v/majid-shafik/filament-dynamic-theme.svg?style=flat-square)](https://packagist.org/packages/majid-shafik/filament-dynamic-theme)
+[![Total Downloads](https://img.shields.io/packagist/dt/majid-shafik/filament-dynamic-theme.svg?style=flat-square)](https://packagist.org/packages/majid-shafik/filament-dynamic-theme)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=flat-square)](LICENSE.md)
 
 An enterprise-grade **Dynamic Theme & Design System** plugin for **Filament 5** (Laravel 12/13, Livewire 4, Tailwind CSS 4) by **Majid Shafik**.
