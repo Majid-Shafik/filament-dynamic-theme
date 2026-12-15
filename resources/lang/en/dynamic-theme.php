@@ -13,6 +13,11 @@ return [
         'restore_description' => 'Primary color, preset, font, density, radius, and icon settings will be reset to system defaults.',
         'restore_confirm' => 'Yes, restore defaults',
         'export_json' => 'Export JSON',
+        'import_json' => 'Import JSON',
+        'import_heading' => 'Import Theme Settings (JSON)',
+        'import_description' => 'Paste the exported JSON settings below to validate and apply them immediately.',
+        'import_label' => 'Settings JSON',
+        'import_submit' => 'Import & Apply',
     ],
     'sections' => [
         'colors' => 'Primary Color System',
@@ -116,8 +121,10 @@ return [
     'notifications' => [
         'saved' => 'Theme settings saved and applied across the panel.',
         'restored' => 'Default theme settings restored.',
+        'imported' => 'Theme settings imported and applied successfully.',
     ],
     'validation' => [
         'invalid_hex' => 'Please enter a valid HEX color code in #RRGGBB format.',
+        'invalid_json' => 'Invalid JSON format. Please paste a valid exported theme JSON object.',
     ],
 ];

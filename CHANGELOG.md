@@ -2,10 +2,23 @@
 
 All notable changes to `filament-dynamic-theme` will be documented in this file.
 
+## 1.2.4 - 2026-12-15
+
+### Added
+- Added **Import JSON** (`importJson`) modal action alongside **Export JSON**, validating all imported theme fields against `ThemePaletteService` allow-lists before saving.
+
+### Fixed
+- Re-apply `data-wfms-*` attributes and `--wfms-icon-color` on `livewire:navigated` and `PanelsRenderHook::BODY_END` so the dynamic theme persists across Filament SPA (`->spa()`) navigations without requiring `Ctrl+F5`.
+
 ## 1.2.3 - 2026-12-01
 
 ### Changed
 - **Preserve Existing Panel Theme on Install**: `is_active` now defaults to `false` before any settings are saved, and `theme_preset` displays a "System Default — Select a theme to customize" placeholder until the user explicitly chooses a theme and clicks Save.
+
+## 1.2.2 - 2026-12-01
+
+### Improved
+- Keep `sidebar_icon_color_mode` and `sidebar_item_radius` visible and disabled (`->disabled(...)`) when their toggles are off so the 2-column layout stays balanced.
 
 ## 1.2.2 - 2026-12-01
 

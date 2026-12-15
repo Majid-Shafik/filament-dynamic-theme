@@ -7,6 +7,7 @@ use Filament\Actions\Action;
 use Filament\Facades\Filament;
 use Filament\Forms\Components\ColorPicker;
 use Filament\Forms\Components\Select;
+use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
 use Filament\Forms\Components\Toggle;
 use Filament\Notifications\Notification;
@@ -138,6 +139,23 @@ class ThemeSettingsPage extends Page
                 ->icon(Heroicon::OutlinedArrowDownTray)
                 ->color('gray')
                 ->action('exportJson');
+
+            $actions[] = Action::make('import_json')
+                ->label(__('filament-dynamic-theme::dynamic-theme.actions.import_json'))
+                ->icon(Heroicon::OutlinedArrowUpTray)
+                ->color('gray')
+                ->modalHeading(__('filament-dynamic-theme::dynamic-theme.actions.import_heading'))
+                ->modalDescription(__('filament-dynamic-theme::dynamic-theme.actions.import_description'))
+                ->modalSubmitActionLabel(__('filament-dynamic-theme::dynamic-theme.actions.import_submit'))
+                ->schema([
+                    Textarea::make('json')
+                        ->label(__('filament-dynamic-theme::dynamic-theme.actions.import_label'))
+                        ->rows(10)
+                        ->required(),
+                ])
+                ->action(function (array $data): void {
+                    $this->importJson((string) ($data['json'] ?? ''));
+                });
         }
 
         return $actions;
@@ -432,5 +450,74 @@ class ThemeSettingsPage extends Page
             'filament-dynamic-theme-settings.json',
             ['Content-Type' => 'application/json'],
         );
+    }
+
+    public function importJson(string $rawJson): void
+    {
+        abort_unless(static::canAccess(), 403);
+
+        $decoded = json_decode($rawJson, true);
+        if (! is_array($decoded)) {
+            Notification::make()
+                ->title(__('filament-dynamic-theme::dynamic-theme.validation.invalid_json'))
+                ->danger()
+                ->send();
+
+            return;
+        }
+
+        $defaults = ThemeSetting::defaults();
+        $scopeUserId = ThemeSetting::activeScopeUserId();
+        $hex = ThemePaletteService::isValidHex($decoded['primary_color'] ?? null)
+            ? ThemePaletteService::normalizeHex($decoded['primary_color'])
+            : $defaults['primary_color'];
+
+        $iconColor = ThemePaletteService::isValidHex($decoded['sidebar_icon_color'] ?? null)
+            ? ThemePaletteService::normalizeHex($decoded['sidebar_icon_color'])
+            : null;
+
+        $record = $scopeUserId !== null
+            ? (ThemeSetting::query()->where('user_id', $scopeUserId)->first() ?? new ThemeSetting(['user_id' => $scopeUserId]))
+            : (ThemeSetting::query()->whereNull('user_id')->first() ?? new ThemeSetting(['user_id' => null]));
+
+        $record->fill([
+            'user_id' => $scopeUserId,
+            'is_active' => true,
+            'theme_preset' => array_key_exists((string) ($decoded['theme_preset'] ?? ''), ThemePaletteService::themePresetOptions())
+                ? (string) $decoded['theme_preset']
+                : $defaults['theme_preset'],
+            'primary_color' => $hex,
+            'gray_palette' => array_key_exists((string) ($decoded['gray_palette'] ?? ''), ThemePaletteService::grayPaletteOptions())
+                ? (string) $decoded['gray_palette']
+                : $defaults['gray_palette'],
+            'default_theme_mode' => array_key_exists((string) ($decoded['default_theme_mode'] ?? ''), ThemePaletteService::themeModeOptions())
+                ? (string) $decoded['default_theme_mode']
+                : $defaults['default_theme_mode'],
+            'font_family' => array_key_exists((string) ($decoded['font_family'] ?? ''), ThemePaletteService::fontOptions())
+                ? (string) $decoded['font_family']
+                : $defaults['font_family'],
+            'density' => array_key_exists((string) ($decoded['density'] ?? ''), ThemePaletteService::densityOptions())
+                ? (string) $decoded['density']
+                : $defaults['density'],
+            'button_radius' => array_key_exists((string) ($decoded['button_radius'] ?? ''), ThemePaletteService::buttonRadiusOptions())
+                ? (string) $decoded['button_radius']
+                : $defaults['button_radius'],
+            'sidebar_icon_coloring' => (bool) ($decoded['sidebar_icon_coloring'] ?? false),
+            'sidebar_icon_color' => $iconColor,
+            'sidebar_item_rounded' => (bool) ($decoded['sidebar_item_rounded'] ?? true),
+            'sidebar_item_radius' => array_key_exists((string) ($decoded['sidebar_item_radius'] ?? ''), ThemePaletteService::sidebarItemRadiusOptions())
+                ? (string) $decoded['sidebar_item_radius']
+                : $defaults['sidebar_item_radius'],
+            'updated_by_id' => Filament::auth()->id(),
+        ])->save();
+
+        ThemeSetting::clearCache($scopeUserId);
+
+        Notification::make()
+            ->title(__('filament-dynamic-theme::dynamic-theme.notifications.imported'))
+            ->success()
+            ->send();
+
+        $this->redirect(static::getUrl(), navigate: false);
     }
 }

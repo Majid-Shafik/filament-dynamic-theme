@@ -177,30 +177,75 @@ class FilamentDynamicThemePlugin implements Plugin
             })
             ->renderHook(
                 PanelsRenderHook::STYLES_AFTER,
-                function (): HtmlString {
-                    $settings = ThemeSetting::resolved();
-
-                    if (! ($settings['is_active'] ?? true)) {
-                        return new HtmlString('<script>document.documentElement.dataset.wfmsActive = "0"; delete document.documentElement.dataset.wfmsPreset; delete document.documentElement.dataset.wfmsDensity; delete document.documentElement.dataset.wfmsBtnRadius; delete document.documentElement.dataset.wfmsIconColoring; delete document.documentElement.dataset.wfmsNavRadius; document.documentElement.style.removeProperty("--wfms-icon-color");</script>');
-                    }
-
-                    $iconColorScript = $settings['sidebar_icon_coloring'] && $settings['sidebar_icon_color'] !== null
-                        ? sprintf('document.documentElement.style.setProperty("--wfms-icon-color", %s);', json_encode($settings['sidebar_icon_color']))
-                        : 'document.documentElement.style.removeProperty("--wfms-icon-color");';
-
-                    $navRadius = $settings['sidebar_item_rounded'] ? $settings['sidebar_item_radius'] : 'none';
-
-                    return new HtmlString(sprintf(
-                        '<script>document.documentElement.dataset.wfmsActive = "1"; document.documentElement.dataset.wfmsPreset = %s; document.documentElement.dataset.wfmsDensity = %s; document.documentElement.dataset.wfmsBtnRadius = %s; document.documentElement.dataset.wfmsIconColoring = %s; document.documentElement.dataset.wfmsNavRadius = %s; %s</script>',
-                        json_encode($settings['theme_preset']),
-                        json_encode($settings['density']),
-                        json_encode($settings['button_radius']),
-                        json_encode($settings['sidebar_icon_coloring'] ? '1' : '0'),
-                        json_encode($navRadius),
-                        $iconColorScript,
-                    ));
-                },
+                fn (): HtmlString => $this->renderThemeScript(includeInitializer: true),
+            )
+            ->renderHook(
+                PanelsRenderHook::BODY_END,
+                fn (): HtmlString => $this->renderThemeScript(includeInitializer: false),
             );
+    }
+
+    protected function renderThemeScript(bool $includeInitializer): HtmlString
+    {
+        $settings = ThemeSetting::resolved();
+        $isActive = (bool) ($settings['is_active'] ?? true);
+
+        $payload = $isActive
+            ? [
+                'active' => true,
+                'preset' => (string) $settings['theme_preset'],
+                'density' => (string) $settings['density'],
+                'btnRadius' => (string) $settings['button_radius'],
+                'iconColoring' => (bool) $settings['sidebar_icon_coloring'],
+                'navRadius' => (string) ($settings['sidebar_item_rounded'] ? $settings['sidebar_item_radius'] : 'none'),
+                'iconColor' => $settings['sidebar_icon_coloring'] ? $settings['sidebar_icon_color'] : null,
+            ]
+            : ['active' => false];
+
+        $jsonPayload = json_encode($payload, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES);
+
+        if (! $includeInitializer) {
+            return new HtmlString("<script>window.__wfmsTheme = {$jsonPayload}; window.__wfmsApplyTheme && window.__wfmsApplyTheme();</script>");
+        }
+
+        return new HtmlString(<<<HTML
+<script>
+window.__wfmsTheme = {$jsonPayload};
+window.__wfmsApplyTheme = function () {
+    var t = window.__wfmsTheme;
+    var root = document.documentElement;
+    if (!t || !root) return;
+    if (!t.active) {
+        root.dataset.wfmsActive = "0";
+        delete root.dataset.wfmsPreset;
+        delete root.dataset.wfmsDensity;
+        delete root.dataset.wfmsBtnRadius;
+        delete root.dataset.wfmsIconColoring;
+        delete root.dataset.wfmsNavRadius;
+        root.style.removeProperty("--wfms-icon-color");
+        return;
+    }
+    root.dataset.wfmsActive = "1";
+    root.dataset.wfmsPreset = t.preset;
+    root.dataset.wfmsDensity = t.density;
+    root.dataset.wfmsBtnRadius = t.btnRadius;
+    root.dataset.wfmsIconColoring = t.iconColoring ? "1" : "0";
+    root.dataset.wfmsNavRadius = t.navRadius;
+    if (t.iconColor) {
+        root.style.setProperty("--wfms-icon-color", t.iconColor);
+    } else {
+        root.style.removeProperty("--wfms-icon-color");
+    }
+};
+window.__wfmsApplyTheme();
+if (!window.__wfmsNavBound) {
+    window.__wfmsNavBound = true;
+    document.addEventListener("livewire:navigated", function () {
+        window.__wfmsApplyTheme && window.__wfmsApplyTheme();
+    });
+}
+</script>
+HTML);
     }
 
     public function boot(Panel $panel): void
