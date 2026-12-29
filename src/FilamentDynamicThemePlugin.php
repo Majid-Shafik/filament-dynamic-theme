@@ -151,7 +151,7 @@ class FilamentDynamicThemePlugin implements Plugin
             ->darkMode(true)
             ->bootUsing(function (Panel $panel): void {
                 $settings = ThemeSetting::resolved();
-                if (! ThemeRuntimeRenderer::isCustomPresetActive($settings)) {
+                if (! ($settings['is_active'] ?? true)) {
                     return;
                 }
 
@@ -160,7 +160,7 @@ class FilamentDynamicThemePlugin implements Plugin
             ->font(function (): string {
                 $settings = ThemeSetting::resolved();
 
-                return ThemeRuntimeRenderer::isCustomPresetActive($settings) ? $settings['font_family'] : 'Inter Variable';
+                return ($settings['is_active'] ?? true) ? $settings['font_family'] : 'Inter Variable';
             })
             ->colors(function (): array {
                 $settings = ThemeSetting::resolved();

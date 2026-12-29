@@ -2,6 +2,11 @@
 
 All notable changes to `filament-dynamic-theme` will be documented in this file.
 
+## 1.2.8 - 2026-12-29
+
+### Fixed
+- Apply selected `font_family` and `default_theme_mode` when saving with the System Default (`default`) preset, while keeping native Filament colors and surfaces untouched.
+
 ## 1.2.7 - 2026-12-29
 
 ### Refactored
