@@ -85,6 +85,7 @@ return [
             'stone' => 'Stone (Warm)',
         ],
         'theme_presets' => [
+            'default' => 'System Default (Native Filament)',
             'warm_sand' => 'Soft Warm Sand (Sage Green)',
             'ocean_breeze' => 'Ocean Breeze (Sky Blue)',
             'royal_indigo' => 'Royal Indigo',

@@ -22,7 +22,7 @@ return [
     |--------------------------------------------------------------------------
     */
     'defaults' => [
-        'theme_preset' => 'warm_sand',
+        'theme_preset' => 'default',
         'primary_color' => '#3B7A62',
         'gray_palette' => 'stone',
         'default_theme_mode' => 'system',

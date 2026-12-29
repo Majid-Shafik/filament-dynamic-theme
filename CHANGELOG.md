@@ -2,6 +2,15 @@
 
 All notable changes to `filament-dynamic-theme` will be documented in this file.
 
+## 1.2.5 - 2026-12-29
+
+### Changed
+- Added selectable `default` ("System Default / الثيم الافتراضي للنظام") preset option and pre-selected it on Restore Defaults / initial load (`selectablePlaceholder(false)`), allowing users to enable Compact / Ultra Compact density on top of the native Filament theme without overriding its colors, font, or mode.
+- Separated density spacing CSS rules from custom visual preset overrides in `resources/css/components.css`.
+
+### Fixed
+- Use `Filament::auth()` instead of `auth()` in `FilamentDynamicThemePlugin::evaluateCanAccess()` for panel-aware guard resolution.
+
 ## 1.2.4 - 2026-12-15
 
 ### Added

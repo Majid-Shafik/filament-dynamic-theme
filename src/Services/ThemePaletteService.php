@@ -14,6 +14,8 @@ class ThemePaletteService
 
     public const DEFAULT_PRIMARY_HEX = '#3B7A62';
 
+    public const SYSTEM_DEFAULT_PRESET = 'default';
+
     public const DEFAULT_PRESET = 'warm_sand';
 
     public const HEX_REGEX = '/^#[0-9A-Fa-f]{6}$/';
@@ -140,10 +142,13 @@ class ThemePaletteService
      */
     public static function themePresetOptions(): array
     {
-        return array_map(
-            static fn (array $config): string => $config['label'],
-            self::themePresetConfigs(),
-        );
+        return [
+            self::SYSTEM_DEFAULT_PRESET => __('filament-dynamic-theme::dynamic-theme.options.theme_presets.default'),
+            ...array_map(
+                static fn (array $config): string => $config['label'],
+                self::themePresetConfigs(),
+            ),
+        ];
     }
 
     /**

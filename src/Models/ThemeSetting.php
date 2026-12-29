@@ -57,7 +57,7 @@ class ThemeSetting extends Model
 
         return [
             'is_active' => false,
-            'theme_preset' => (string) ($configured['theme_preset'] ?? ThemePaletteService::DEFAULT_PRESET),
+            'theme_preset' => (string) ($configured['theme_preset'] ?? ThemePaletteService::SYSTEM_DEFAULT_PRESET),
             'primary_color' => ThemePaletteService::normalizeHex((string) ($configured['primary_color'] ?? ThemePaletteService::DEFAULT_PRIMARY_HEX)),
             'gray_palette' => (string) ($configured['gray_palette'] ?? 'stone'),
             'default_theme_mode' => (string) ($configured['default_theme_mode'] ?? 'system'),

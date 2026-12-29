@@ -4,6 +4,7 @@ namespace MajidShafik\FilamentDynamicTheme;
 
 use Closure;
 use Filament\Contracts\Plugin;
+use Filament\Facades\Filament;
 use Filament\Panel;
 use Filament\Support\Colors\Color;
 use Filament\View\PanelsRenderHook;
@@ -71,12 +72,13 @@ class FilamentDynamicThemePlugin implements Plugin
             return (bool) ($this->canAccessCallback)();
         }
 
+        $guard = Filament::auth();
         $permission = $this->getPermission();
         if (is_string($permission) && $permission !== '') {
-            return (bool) (auth()->user()?->can($permission) ?? false);
+            return (bool) ($guard->user()?->can($permission) ?? false);
         }
 
-        return auth()->check();
+        return $guard->check();
     }
 
     public function navigationGroup(?string $group): static
@@ -148,7 +150,7 @@ class FilamentDynamicThemePlugin implements Plugin
             ->darkMode(true)
             ->bootUsing(function (Panel $panel): void {
                 $settings = ThemeSetting::resolved();
-                if (! ($settings['is_active'] ?? true)) {
+                if (! $this->isCustomPresetActive($settings)) {
                     return;
                 }
 
@@ -157,12 +159,12 @@ class FilamentDynamicThemePlugin implements Plugin
             ->font(function (): string {
                 $settings = ThemeSetting::resolved();
 
-                return ($settings['is_active'] ?? true) ? $settings['font_family'] : 'Inter Variable';
+                return $this->isCustomPresetActive($settings) ? $settings['font_family'] : 'Inter Variable';
             })
             ->colors(function (): array {
                 $settings = ThemeSetting::resolved();
 
-                if (! ($settings['is_active'] ?? true)) {
+                if (! $this->isCustomPresetActive($settings)) {
                     return [];
                 }
 
@@ -183,6 +185,15 @@ class FilamentDynamicThemePlugin implements Plugin
                 PanelsRenderHook::BODY_END,
                 fn (): HtmlString => $this->renderThemeScript(includeInitializer: false),
             );
+    }
+
+    /**
+     * @param  array<string, mixed>  $settings
+     */
+    protected function isCustomPresetActive(array $settings): bool
+    {
+        return (bool) ($settings['is_active'] ?? true)
+            && ($settings['theme_preset'] ?? null) !== ThemePaletteService::SYSTEM_DEFAULT_PRESET;
     }
 
     protected function renderThemeScript(bool $includeInitializer): HtmlString

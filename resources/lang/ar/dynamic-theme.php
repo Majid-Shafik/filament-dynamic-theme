@@ -85,6 +85,7 @@ return [
             'stone' => 'ستون (Stone — دافئ)',
         ],
         'theme_presets' => [
+            'default' => 'الثيم الافتراضي للنظام (Filament Default)',
             'warm_sand' => 'رملي دافئ — أخضر حكيم (Soft Warm Sand)',
             'ocean_breeze' => 'نسيم المحيط — أزرق سماوي (Ocean Breeze)',
             'royal_indigo' => 'نيلي ملكي — إنديجو (Royal Indigo)',
