@@ -2,6 +2,12 @@
 
 All notable changes to `filament-dynamic-theme` will be documented in this file.
 
+## 1.2.6 - 2026-12-29
+
+### Fixed
+- Keep `data-wfms-active="0"` whenever `theme_preset` is `'default'` so Warm Sand canvas, surface, input, and pill overrides never bleed into the native Filament theme (even before rebuilding Vite assets).
+- Inject scoped flat density and sidebar icon coloring rules at runtime via `<style id="wfms-default-density-style">` when Compact / Ultra Compact or icon coloring is enabled on the `default` preset, and simplify `components.css` selectors accordingly.
+
 ## 1.2.5 - 2026-12-29
 
 ### Changed

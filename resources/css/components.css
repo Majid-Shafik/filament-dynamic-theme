@@ -4,7 +4,7 @@
    WFMS-owned .wfms-* classes, using logical properties for RTL/LTR parity.
    ========================================================================== */
 
-:root[data-wfms-active='1']:not([data-wfms-preset='default']) {
+:root[data-wfms-active='1'] {
 /* Canvas & Typography */
 .fi-body {
     background-color: var(--wfms-canvas);
@@ -188,15 +188,15 @@
 }
 
 /* Sidebar Icon Coloring (Works with both custom presets and System Default) */
-:root[data-wfms-active='1'][data-wfms-icon-coloring='1'] .fi-sidebar-item-btn > .fi-icon,
-:root[data-wfms-active='1'][data-wfms-icon-coloring='1'] .fi-sidebar-group-btn > .fi-icon {
+:root[data-wfms-icon-coloring='1'] .fi-sidebar-item-btn > .fi-icon,
+:root[data-wfms-icon-coloring='1'] .fi-sidebar-group-btn > .fi-icon {
     color: var(--wfms-icon-color);
 }
 
 /* Density Spacing Layer (Applies to custom presets and Compact/Ultra Compact on System Default) */
-:root[data-wfms-active='1']:not([data-wfms-preset='default']),
-:root[data-wfms-active='1'][data-wfms-density='compact'],
-:root[data-wfms-active='1'][data-wfms-density='ultra_compact'] {
+:root[data-wfms-active='1'],
+:root[data-wfms-density='compact'],
+:root[data-wfms-density='ultra_compact'] {
 .fi-sidebar-item-btn {
     padding-block: var(--wfms-nav-py);
 }
