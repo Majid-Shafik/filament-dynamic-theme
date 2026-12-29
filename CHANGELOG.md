@@ -2,6 +2,11 @@
 
 All notable changes to `filament-dynamic-theme` will be documented in this file.
 
+## 1.2.7 - 2026-12-29
+
+### Refactored
+- Extracted runtime theme script and default-density CSS rendering from `FilamentDynamicThemePlugin` into `Services\ThemeRuntimeRenderer` to reduce class method count and cognitive complexity with zero public API changes.
+
 ## 1.2.6 - 2026-12-29
 
 ### Fixed
